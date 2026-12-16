@@ -12,6 +12,9 @@ export const site = {
   // Set once known. Null hides the link rather than shipping a placeholder.
   github: 'https://github.com/rybealey' as string | null,
   resumePdf: null as string | null,
+  // The contact form (ContactModal + POST /api/contact). Off while it's being abused;
+  // email links fall back to the visitor's mail app and the endpoint answers 503.
+  contactFormEnabled: false as boolean,
 };
 
 export const nav = [

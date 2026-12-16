@@ -94,6 +94,6 @@ const imageUrl = shareImage ? new URL(shareImage, site.url).href : undefined;
     </main>
     <SiteFooter />
     <CommandPalette />
-    <ContactModal />
+    {site.contactFormEnabled && <ContactModal />}
   </body>
 </html>

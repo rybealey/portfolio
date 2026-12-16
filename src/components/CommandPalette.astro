@@ -109,7 +109,8 @@ const items: Item[] = [
   const run = (option: HTMLLIElement) => {
     dialog.close();
     const { href, action } = option.dataset;
-    if (href?.startsWith('mailto:')) document.dispatchEvent(new CustomEvent('contact:open'));
+    // With the contact form off there's no modal to open, so let the mail app take it.
+    if (href?.startsWith('mailto:') && document.querySelector('[data-contact]')) document.dispatchEvent(new CustomEvent('contact:open'));
     else if (href && /^https?:\/\//.test(href) && new URL(href).host !== location.host) window.open(href, '_blank', 'noopener');
     else if (href) window.location.href = href;
     else if (action === 'theme') document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.click();
