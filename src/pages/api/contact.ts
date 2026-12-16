@@ -4,6 +4,7 @@
 import type { APIRoute } from 'astro';
 import { ContactMessage, deliver, fieldErrors, hashIp, looksLikeSpam, rateLimited, saveMessage } from '../../lib/contact';
 import { clientIp, sameSite } from '../../lib/request';
+import { site } from '../../data/site';
 
 export const prerender = false;
 
@@ -14,6 +15,8 @@ const json = (body: unknown, status = 200) =>
   });
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  // Switched off in src/data/site.ts: refuse before reading the body or touching the database.
+  if (!site.contactFormEnabled) return json({ error: { code: 'disabled', message: 'The contact form is turned off for now.' } }, 503);
   // Only this site's own pages may post here.
   const origin = request.headers.get('origin');
   if (origin && !sameSite(origin, request.headers.get('host'))) return json({ error: { code: 'forbidden' } }, 403);
