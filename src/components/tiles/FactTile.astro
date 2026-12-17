@@ -8,13 +8,22 @@ interface Props {
   /** "name" sets the title in Unbounded; "strong" in bold body type. */
   titleStyle?: 'name' | 'strong' | 'heading';
   caption?: string;
+  /** Status chip beside the label, e.g. "In progress". Same look as PageIntro's: color plus a word. */
+  status?: { label: string; tone: 'success' | 'warning' };
 }
 
-const { href, label, neutral = false, title, titleStyle = 'strong', caption } = Astro.props;
+const { href, label, neutral = false, title, titleStyle = 'strong', caption, status } = Astro.props;
 ---
 
 <a class="tile" href={href}>
-  <span class:list={['hud', 'tile-label', { neutral }]}>{label}</span>
+  {status ? (
+    <div class="tile-meta">
+      <span class:list={['hud', 'tile-label', { neutral }]}>{label}</span>
+      <span class:list={['hud', 'chip', 'status', status.tone]}>{status.label}</span>
+    </div>
+  ) : (
+    <span class:list={['hud', 'tile-label', { neutral }]}>{label}</span>
+  )}
   <div class="tile-stack">
     {titleStyle === 'heading' ? <h2 class="tile-name heading">{title}</h2> : <span class:list={[titleStyle === 'name' ? 'tile-name' : 'strong']}>{title}</span>}
     {caption && <span class="caption">{caption}</span>}
@@ -25,4 +34,7 @@ const { href, label, neutral = false, title, titleStyle = 'strong', caption } = 
 <style>
   .strong { font-weight: 700; }
   .heading { font-size: 20px; line-height: 26px; margin-bottom: 4px; }
+  .tile-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
+  .status.success { color: var(--color-success); border-color: currentColor; }
+  .status.warning { color: var(--color-warning); border-color: currentColor; }
 </style>
