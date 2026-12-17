@@ -69,7 +69,15 @@ const person = {
         />
       </BentoCell>
       <BentoCell id="impeccabyte" size="small" movable name="Impeccabyte">
-        <FactTile href="/about" label="Payments" neutral titleStyle="name" title="Impeccabyte" caption="My merchant services agency" />
+        <FactTile
+          href="/about"
+          label="Payments"
+          neutral
+          titleStyle="name"
+          title="Impeccabyte"
+          caption="A dashboard for high-volume merchant accounts"
+          status={{ label: 'In progress', tone: 'warning' }}
+        />
       </BentoCell>
       <BentoCell id="ryvanse" size="small" movable name="Ryvanse">
         <FactTile href="/about" label="Design" neutral titleStyle="name" title="Ryvanse" caption="My streaming brand, where this look started" />
